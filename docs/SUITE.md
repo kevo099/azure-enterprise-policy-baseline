@@ -78,7 +78,7 @@ The Automation and Update Manager repositories keep their own records
 |---|---|---|
 | Azure CLI | 2.89–2.91 | 2.90+ trims trailing newlines when expanding `--content @file`/`--body @file`; the backup publisher uploads binary bytes instead. 2.91 cannot resolve a full built-in policy ID such as `/providers/Microsoft.Authorization/policyDefinitions/<guid>` in `az policy assignment create --policy`; pass the definition GUID name. |
 | Azure CLI `automation` extension | 1.0.0b2 | Pinned by the guides |
-| Automation runtime | PowerShell 7.4 runtime environment; both runbooks also verified on 7.6 (2026-10-19) | Microsoft ends PowerShell 7.4 support on 2026-11-10. Both runbooks completed read-only audits unchanged on PowerShell 7.6 runtime environments; switching the templates to 7.6 is the next release item. |
+| Automation runtime | PowerShell 7.4 runtime environment; read-only audits of both tiering runbooks also passed on 7.6 (2026-10-19) | Microsoft support for PowerShell 7.4 [ended on 2026-11-10](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle). Under Azure Automation's [retirement policy](https://learn.microsoft.com/azure/automation/automation-runtime-retirement-policy), a retired runtime can still run, but it gets no security updates. Both tiering runbooks completed read-only audits unchanged on PowerShell 7.6 runtime environments. The templates still create 7.4 runtimes; the move to 7.6 is not released yet. |
 | Azure Policy remediation | `ExistingNonCompliant` default mode | A remediation created immediately after changing an assignment can finish with zero deployments because the only noncompliant records predate the change. Trigger a scan, wait for a record newer than the change, and require `totalDeployments > 0`. |
 | Recovery Services vaults | soft delete `AlwaysOn` observed in the fixtures | Soft-delete retention defaults to 14 days and is configurable up to 180. An active vault can move to a soft-deleted state; deleting its active resource does not establish permanent backup-data removal. Check current items, containers and retention against [Microsoft's soft-delete guidance](https://learn.microsoft.com/azure/backup/secure-by-default) before cleanup. |
 
@@ -91,5 +91,8 @@ The Automation and Update Manager repositories keep their own records
   smart-tier policy) are being prepared as optional, audit-by-default add-ons.
   Azure Hybrid Benefit attests license ownership; never enable a `Modify`
   effect without eligible Windows Server licenses with Software Assurance.
-- Runbook templates will default to the PowerShell 7.6 runtime; both runbooks
-  already passed read-only audits on 7.6.
+- Runbook templates still default to the PowerShell 7.4 runtime, whose support
+  ended on 2026-11-10. The move to 7.6 is not released yet: both tiering
+  runbooks passed read-only audits on 7.6 on 2026-10-19, but no write is
+  recorded there. The Update Manager hooks also default to 7.4 and have no
+  recorded run on 7.6.

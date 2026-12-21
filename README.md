@@ -24,7 +24,8 @@ JSON in CI.
 > what each part does, which tool to use when, and the live-test evidence:
 > this Policy baseline and its Azure Files reconciler, the
 > [Azure Backup smart-tiering runbook](https://github.com/kevo099/azure-backup-smart-tiering-automation),
-> and the [Blob Storage smart-tier runbook](https://github.com/kevo099/azure-storage-smart-tier-automation).
+> the [Blob Storage smart-tier runbook](https://github.com/kevo099/azure-storage-smart-tier-automation),
+> and the [Azure Update Manager setup for Linux patching](https://github.com/kevo099/azure-update-manager-linux-patching).
 
 ## Recommended order of use
 
